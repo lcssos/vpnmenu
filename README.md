@@ -10,7 +10,7 @@ macOS 菜单栏 VPN 开关 · 用 zju-connect 替代 EasyConnect 客户端
 [![macOS](https://img.shields.io/badge/macOS-11%2B-lightgrey.svg)](#构建)
 [![Architecture](https://img.shields.io/badge/arch-x86__64%20%7C%20arm64-lightgrey.svg)](#构建)
 [![Swift](https://img.shields.io/badge/Swift-5-F05138.svg)](src/main.swift)
-[![zju-connect](https://img.shields.io/badge/zju--connect-v1.3.1-7c3aed.svg)](https://github.com/Mythologyli/zju-connect)
+[![zju-connect-rs](https://img.shields.io/badge/zju--connect-rs-Rust-7c3aed.svg)](https://github.com/lcssos/zju-connect-rs)
 [![Last commit](https://img.shields.io/github/last-commit/lcssos/vpnmenu.svg)](https://github.com/lcssos/vpnmenu)
 
 <img src="./docs/images/hero.jpg" width="920" alt="VPNMenu 菜单栏菜单">
@@ -202,15 +202,16 @@ Contents/Resources/THIRD-PARTY-NOTICES.md       第三方组件声明
 ## 关于 zju-connect
 
 VPNMenu 只是一个菜单栏外壳，真正的 EasyConnect 协议实现来自
-[zju-connect](https://github.com/Mythologyli/zju-connect)——一个用 Go 写的第三方开源
-客户端（本项目使用 **v1.3.1**）。
+[zju-connect-rs](https://github.com/lcssos/zju-connect-rs)——基于
+[zju-connect](https://github.com/Mythologyli/zju-connect) v1.3.1 协议的 Rust 移植
+（AGPL-3.0，仅 easyconnect 协议）。
 
 - **用法**：App 以独立进程启动 App 包内的 `zju-connect`，通过 stdin 传连接参数，
   通过 TUN 接口建立分流隧道；不链接、不修改它的代码。系统 DNS 和多线路选线默认由
   `zc-tun.sh` 简化实现（更快）；配置里把 `dnsMode` / `multiLine` 设为 `zju` 可以
   切回 zju-connect 的实现。
-- **来源**：`vendor/zju-connect-darwin-{amd64,arm64}` 是从上游 release 下载的官方
-  二进制（这两个文件不进 git），`tools/build.sh` 只用 `lipo` 合并成通用二进制并重新签名。
+- **来源**：`vendor/zju-connect-darwin-{amd64,arm64}` 由 zju-connect-rs 源码编译
+  （这两个文件不进 git），`tools/build.sh` 用 `lipo` 合并成通用二进制并重新签名。
 - **许可证**：zju-connect 使用 **AGPL-3.0**，详见
   [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) 与
   [licenses/AGPL-3.0.txt](licenses/AGPL-3.0.txt)。
@@ -419,7 +420,7 @@ xattr -dr com.apple.quarantine /Applications/VPNMenu.app
 本项目以 **AGPL-3.0** 发布，Copyright (C) 2026 lcssos：
 
 - 许可证全文：[LICENSE](LICENSE)
-- 第三方组件（zju-connect v1.3.1，AGPL-3.0）及源码获取方式：
+- 第三方组件（zju-connect-rs，衍生自 zju-connect v1.3.1，AGPL-3.0）及源码获取方式：
   [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)
 - App 包与分发的 zip 内都带有 `Contents/Resources/licenses/AGPL-3.0.txt` 和
   `Contents/Resources/THIRD-PARTY-NOTICES.md`
